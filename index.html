@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Tools Comparison — Viasa</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:       #0b0e13;
+    --surface:  #111418;
+    --surface2: #171b22;
+    --border:   rgba(255,255,255,0.07);
+    --text:     #dde2ee;
+    --muted:    #6a7190;
+    --accent:   #e8861a;
+    --accent2:  #f0b429;
+
+    --eng:   #e8861a;
+    --ops:   #3b82f6;
+    --hse:   #22c55e;
+    --comp:  #ef4444;
+    --data:  #a855f7;
+    --mine:  #78716c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 36px 28px 60px;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .header-left {}
+  .company-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  header h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    color: #fff;
+    line-height: 1;
+  }
+  header p { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .industry-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 4px; }
+  .ind-tag {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.6px;
+    text-transform: uppercase; padding: 3px 10px; border-radius: 4px;
+    background: rgba(232,134,26,0.1); color: var(--accent);
+    border: 1px solid rgba(232,134,26,0.25);
+  }
+
+  /* ─── DEPT BADGES ─── */
+  .dept-badge {
+    font-size: 10px; font-weight: 600; padding: 3px 9px;
+    border-radius: 4px; letter-spacing: 0.4px; text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .b-eng  { background:rgba(232,134,26,0.12); color:#fb923c; border:1px solid rgba(232,134,26,0.3); }
+  .b-ops  { background:rgba(59,130,246,0.12); color:#60a5fa; border:1px solid rgba(59,130,246,0.3); }
+  .b-hse  { background:rgba(34,197,94,0.12);  color:#4ade80; border:1px solid rgba(34,197,94,0.3); }
+  .b-comp { background:rgba(239,68,68,0.12);  color:#f87171; border:1px solid rgba(239,68,68,0.3); }
+  .b-data { background:rgba(168,85,247,0.12); color:#c084fc; border:1px solid rgba(168,85,247,0.3); }
+  .b-mine { background:rgba(120,113,108,0.15);color:#a8a29e; border:1px solid rgba(120,113,108,0.3); }
+
+  /* ─── FILTERS ─── */
+  .filters { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+  .filter-btn {
+    padding: 7px 16px; border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface2); color: var(--muted);
+    font-family: 'Barlow', sans-serif; font-size: 12px; font-weight: 600;
+    cursor: pointer; transition: all 0.18s; letter-spacing: 0.3px;
+  }
+  .filter-btn:hover { border-color: var(--accent); color: #fff; }
+  .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* ─── WARNING BANNER ─── */
+  .warning-banner {
+    background: rgba(239,68,68,0.08);
+    border: 1px solid rgba(239,68,68,0.25);
+    border-left: 3px solid #ef4444;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .warning-banner .icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .warning-banner strong { color: #f87171; font-size: 13px; }
+  .warning-banner p { color: var(--muted); font-size: 12px; margin-top: 3px; line-height: 1.5; }
+
+  /* ─── GRID ─── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(335px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.18s, border-color 0.18s;
+  }
+  .card:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.13); }
+  .card.hidden { display: none; }
+  .card.danger-card { border-color: rgba(239,68,68,0.22); }
+  .card.danger-card:hover { border-color: rgba(239,68,68,0.4); }
+
+  .card-header {
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 14px;
+  }
+  .tool-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .tool-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 19px; font-weight: 700; color: #fff; letter-spacing: 0.2px;
+  }
+  .tool-maker { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .risk-pill {
+    margin-left: auto; flex-shrink: 0;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.8px;
+    text-transform: uppercase; padding: 4px 10px; border-radius: 100px;
+  }
+  .risk-low  { background:rgba(34,197,94,0.12); color:#4ade80; border:1px solid rgba(34,197,94,0.3); }
+  .risk-med  { background:rgba(245,158,11,0.12); color:#fbbf24; border:1px solid rgba(245,158,11,0.3); }
+  .risk-high { background:rgba(239,68,68,0.12);  color:#f87171; border:1px solid rgba(239,68,68,0.3); }
+
+  /* ─── TIERS ─── */
+  .tiers { display: grid; grid-template-columns: 1fr 1fr; }
+  .tier { padding: 15px 18px; }
+  .tier + .tier { border-left: 1px solid var(--border); background: var(--surface2); }
+  .tier-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .free-label { color: #4ade80; }
+  .paid-label { color: var(--accent2); }
+  .price {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 2px;
+  }
+  .price span { font-size: 11px; font-weight: 400; color: var(--muted); }
+  .features { list-style: none; margin-top: 9px; display: flex; flex-direction: column; gap: 5px; }
+  .features li {
+    font-size: 11.5px; color: #9ba3be;
+    display: flex; align-items: flex-start; gap: 6px; line-height: 1.4;
+  }
+  .features li::before { content: '·'; color: var(--muted); flex-shrink: 0; }
+
+  /* ─── FOOTER ─── */
+  .card-footer {
+    padding: 13px 18px; border-top: 1px solid var(--border);
+    background: rgba(0,0,0,0.25);
+  }
+  .best-for-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.8px;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 7px;
+  }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 5px; }
+  .verdict {
+    margin-top: 10px; font-size: 11.5px; color: var(--muted);
+    font-style: italic; line-height: 1.5;
+    border-top: 1px solid var(--border); padding-top: 9px;
+  }
+
+  /* ─── QWEN SPECIAL ─── */
+  .qwen-risk-block {
+    margin: 0; padding: 14px 18px;
+    border-top: 1px solid rgba(239,68,68,0.2);
+    background: rgba(239,68,68,0.04);
+  }
+  .risk-title {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.8px;
+    text-transform: uppercase; color: #f87171; margin-bottom: 8px;
+  }
+  .risk-items { display: flex; flex-direction: column; gap: 6px; }
+  .risk-item {
+    display: flex; gap: 8px; align-items: flex-start;
+    font-size: 11.5px; color: #9ba3be; line-height: 1.4;
+  }
+  .risk-icon { flex-shrink: 0; font-size: 13px; }
+
+  /* ─── LEGEND / FOOTER ─── */
+  footer {
+    margin-top: 44px; padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 11px; color: var(--muted); text-align: center;
+  }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-bottom: 8px; }
+  .legend-item { display: flex; align-items: center; gap: 5px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <div class="company-label">Viasa · Monterrey, México</div>
+    <h1>AI Tools Comparison</h1>
+    <p>Free vs. Paid · Pricing · Security Risk · Best use cases · Mayo 2026</p>
+  </div>
+  <div>
+    <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">Industry verticals</div>
+    <div class="industry-tags">
+      <span class="ind-tag">⚙️ Ingeniería</span>
+      <span class="ind-tag">⛽ Pemex / Gas</span>
+      <span class="ind-tag">⛏️ Minería</span>
+      <span class="ind-tag">🪨 Carbón</span>
+      <span class="ind-tag">🛡️ HSE</span>
+    </div>
+  </div>
+</header>
+
+<div class="warning-banner">
+  <div class="icon">⚠️</div>
+  <div>
+    <strong>Aviso de seguridad para empresas con contratos Pemex y operaciones críticas</strong>
+    <p>Viasa maneja información confidencial de ingeniería, contratos gubernamentales con Pemex, datos de operaciones en campo, y procesos de minería y carbón sujetos a regulación. Cualquier herramienta de IA que envíe datos a servidores en China (Qwen, DeepSeek) representa un riesgo de seguridad operacional y contractual significativo. Revisa la columna <span style="color:#f87171;font-weight:600;">Riesgo</span> en cada herramienta antes de adoptar.</p>
+  </div>
+</div>
+
+<div class="filters">
+  <button class="filter-btn active" onclick="filterCards('all',this)">Todas las herramientas</button>
+  <button class="filter-btn" onclick="filterCards('eng',this)">⚙️ Ingeniería</button>
+  <button class="filter-btn" onclick="filterCards('ops',this)">⛽ Operaciones</button>
+  <button class="filter-btn" onclick="filterCards('hse',this)">🛡️ HSE</button>
+  <button class="filter-btn" onclick="filterCards('comp',this)">📋 Cumplimiento</button>
+  <button class="filter-btn" onclick="filterCards('data',this)">📊 Datos</button>
+  <button class="filter-btn" onclick="filterCards('mine',this)">⛏️ Minería / Carbón</button>
+</div>
+
+<div class="grid" id="grid">
+
+  <!-- ── CLAUDE ── -->
+  <div class="card" data-tags="eng ops hse comp data mine">
+    <div class="card-header">
+      <div class="tool-icon" style="background:linear-gradient(135deg,#c96f3b,#e8a96b);">🤖</div>
+      <div>
+        <div class="tool-name">Claude</div>
+        <div class="tool-maker">Anthropic (EE.UU.)</div>
+      </div>
+      <span class="risk-pill risk-low">✓ Bajo riesgo</span>
+    </div>
+    <div class="tiers">
+      <div class="tier">
+        <div class="tier-label free-label">Free</div>
+        <div class="price">$0 <span>/mes</span></div>
+        <ul class="features">
+          <li>Claude Sonnet — acceso limitado</li>
+          <li>Búsqueda web incluida</li>
+          <li>Carga de archivos (PDF, docs)</li>
+          <li>Projects básicos</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <div class="tier-label paid-label">Pro</div>
+        <div class="price">$20 <span>/mes</span></div>
+        <ul class="features">
+          <li>Claude Opus + Sonnet (máximo)</li>
+          <li>5× más uso que Free</li>
+          <li>Contexto extendido (200K tokens)</li>
+          <li>Deep Research mode</li>
+          <li>Integraciones MCP (Slack, Drive…)</li>
+          <li>Memoria y Projects avanzados</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="best-for-label">Mejor para Viasa</div>
+      <div class="tag-row">
+        <span class="dept-badge b-eng">Reportes técnicos</span>
+        <span class="dept-badge b-comp">Contratos Pemex</span>
+        <span class="dept-badge b-hse">Procedimientos HSE</span>
+        <span class="dept-badge b-data">Análisis de datos</span>
+      </div>
+      <div class="verdict">Mejor para redacción técnica larga: especificaciones de ingeniería, procedimientos HSE, análisis de contratos Pemex y automatización de reportes internos.</div>
+    </div>
+  </div>
+
+  <!-- ── CHATGPT ── -->
+  <div class="card" data-tags="eng ops hse data comp">
+    <div class="card-header">
+      <div class="tool-icon" style="background:linear-gradient(135deg,#10a37f,#1bc7a0);">💬</div>
+      <div>
+        <div class="tool-name">ChatGPT</div>
+        <div class="tool-maker">OpenAI (EE.UU.)</div>
+      </div>
+      <span class="risk-pill risk-low">✓ Bajo riesgo</span>
+    </div>
+    <div class="tiers">
+      <div class="tier">
+        <div class="tier-label free-label">Free</div>
+        <div class="price">$0 <span>/mes</span></div>
+        <ul class="features">
+          <li>GPT-4o acceso limitado</li>
+          <li>Navegación web</li>
+          <li>Generación de imágenes (DALL-E, limitado)</li>
+          <li>GPTs marketplace</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <div class="tier-label paid-label">Plus</div>
+        <div class="price">$20 <span>/mes</span></div>
+        <ul class="features">
+          <li>GPT-4o + o3 (razonamiento avanzado)</li>
+          <li>Análisis de datos avanzado</li>
+          <li>Carga de archivos y docs</li>
+          <li>GPTs personalizados para flujos Viasa</li>
+          <li>Generación de imágenes completa</li>
+          <li>Tareas / acciones programadas</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="best-for-label">Mejor para Viasa</div>
+      <div class="tag-row">
+        <span class="dept-badge b-eng">Planos y memorias</span>
+        <span class="dept-badge b-data">Análisis CSV/Excel</span>
+        <span class="dept-badge b-hse">Formatos de seguridad</span>
+      </div>
+      <div class="verdict">El ecosistema más amplio. Custom GPTs pueden entrenarse con los procedimientos internos de Viasa para generar formatos HSE, memorias de cálculo y reportes de campo automatizados.</div>
+    </div>
+  </div>
+
+  <!-- ── GEMINI ── -->
+  <div class="card" data-tags="eng data ops comp">
+    <div class="card-header">
+      <div class="tool-icon" style="background:linear-gradient(135deg,#4285f4,#ea4335);">✨</div>
+      <div>
+        <div class="tool-name">Gemini</div>
+        <div class="tool-maker">Google DeepMind (EE.UU.)</div>
+      </div>
+      <span class="risk-pill risk-low">✓ Bajo riesgo</span>
+    </div>
+    <div class="tiers">
+      <div class="tier">
+        <div class="tier-label free-label">Free</div>
+        <div class="price">$0 <span>/mes</span></div>
+        <ul class="features">
+          <li>Gemini 1.5 Flash</li>
+          <li>Integración Google Workspace</li>
+          <li>Búsqueda con grounding</li>
+          <li>Gems (asistentes personalizados)</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <div class="tier-label paid-label">Advanced</div>
+        <div class="price">$19.99 <span>/mes</span></div>
+        <ul class="features">
+          <li>Gemini 2.0 Ultra</li>
+          <li>Integración profunda Docs/Sheets</li>
+          <li>Ventana de contexto 1M tokens</li>
+          <li>NotebookLM Plus incluido</li>
+          <li>2TB Google One storage</li>
+          <li>Imagen 3 (generación de imágenes)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="best-for-label">Mejor para Viasa</div>
+      <div class="tag-row">
+        <span class="dept-badge b-data">Google Sheets</span>
+        <span class="dept-badge b-eng">Docs técnicos</span>
+        <span class="dept-badge b-ops">Operaciones campo</span>
+      </div>
+      <div class="verdict">Ideal si Viasa usa Google Workspace. NotebookLM es excelente para alimentar con manuales técnicos, normas NOM, y regulaciones Pemex y hacer preguntas en lenguaje natural.</div>
+    </div>
+  </div>
+
+  <!-- ── COPILOT ── -->
+  <div class="card" data-tags="eng comp data ops hse">
+    <div class="card-header">
+      <div class="tool-icon" style="background:linear-gradient(135deg,#0078d4,#50e6ff);">🪟</div>
+      <div>
+        <div class="tool-name">Microsoft Copilot</div>
+        <div class="tool-maker">Microsoft (EE.UU.)</div>
+      </div>
+      <span class="risk-pill risk-low">✓ Bajo riesgo</span>
+    </div>
+    <div class="tiers">
+      <div class="tier">
+        <div class="tier-label free-label">Free</div>
+        <div class="price">$0 <span>/mes</span></div>
+        <ul class="features">
+          <li>GPT-4o (web)</li>
+          <li>Bing Search integrado</li>
+          <li>Generación imágenes (Designer)</li>
+          <li>Asistencia básica M365</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <div class="tier-label paid-label">M365 Copilot</div>
+        <div class="price">$30 <span>/mes</span></div>
+        <ul class="features">
+          <li>Integrado en Word, Excel, Teams</li>
+          <li>Copilot en Outlook</li>
+          <li>Excel: análisis en lenguaje natural</li>
+          <li>PowerPoint: generar presentaciones</li>
+          <li>Teams: resumen de reuniones</li>
+          <li>SharePoint / OneDrive context</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="best-for-label">Mejor para Viasa</div>
+      <div class="tag-row">
+        <span class="dept-badge b-eng">Memorias en Word</span>
+        <span class="dept-badge b-comp">Contratos Excel</span>
+        <span class="dept-badge b-hse">Minutas de seguridad</span>
+        <span class="dept-badge b-ops">Reportes de campo</span>
+      </div>
+      <div class="verdict">El único AI que vive dentro de Word/Excel/Teams. Si Viasa tiene M365, es la opción más natural para ingeniería de documentos, presupuestos y actas de obras.</div>
+    </div>
+  </div>
+
+  <!-- ── PERPLEXITY ── -->
+  <div class="card" data-tags="eng comp hse mine data">
+    <div class="card-header">
+      <div class="tool-icon" style="background:linear-gradient(135deg,#20b2aa,#00ced1);">🔍</div>
+      <div>
+        <div class="tool-name">Perplexity AI</div>
+        <div class="tool-maker">Perplexity (EE.UU.)</div>
+      </div>
+      <span class="risk-pill risk-low">✓ Bajo riesgo</span>
+    </div>
+    <div class="tiers">
+      <div class="tier">
+        <div class="tier-label free-label">Free</div>
+        <div class="price">$0 <span>/mes</span></div>
+        <ul class="features">
+          <li>Búsqueda web en tiempo real</li>
+          <li>Fuentes citadas en cada respuesta</li>
+          <li>5 búsquedas Pro/día</li>
+          <li>App móvil incluida</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <div class="tier-label paid-label">Pro</div>
+        <div class="price">$20 <span>/mes</span></div>
+        <ul class="features">
+          <li>300+ búsquedas Pro/día</li>
+          <li>Elige modelo (GPT-4o, Claude, Gemini)</li>
+          <li>Carga de archivos</li>
+          <li>Deep Research mode</li>
+          <li>Crédito API ($5/mes)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="best-for-label">Mejor para Viasa</div>
+      <div class="tag-row">
+        <span class="dept-badge b-comp">Normas NOM / DOF</span>
+        <span class="dept-badge b-hse">Regulación STPS / ASEA</span>
+        <span class="dept-badge b-mine">Normativa minera</span>
+        <span class="dept-badge b-eng">Benchmarks técnicos</span>
+      </div>
+      <div class="verdict">El mejor AI para investigación regulatoria citada. Ideal para consultar normas NOM, regulaciones ASEA, leyes STPS, y estándares Pemex con fuentes verificables.</div>
+    </div>
+  </div>
+
+  <!-- ── GAMMA ── -->
+  <div class="card" data-tags="eng ops comp hse">
+    <div class="card-header">
+      <div class="tool-icon" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);">📊</div>
+      <div>
+        <div class="tool-name">Gamma</div>
+        <div class="tool-maker">Gamma App (EE.UU.)</div>
+      </div>
+      <span class="risk-pill risk-low">✓ Bajo riesgo</span>
+    </div>
+    <div class="tiers">
+      <div class="tier">
+        <div class="tier-label free-label">Free</div>
+        <div class="price">$0 <span>/mes</span></div>
+        <ul class="features">
+          <li>400 créditos AI (único)</li>
+          <li>Presentaciones ilimitadas (con marca)</li>
+          <li>Publicación web</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <div class="tier-label paid-label">Plus</div>
+        <div class="price">$10 <span>/mes</span></div>
+        <ul class="features">
+          <li>Créditos AI ilimitados</li>
+          <li>Sin marca Gamma</li>
+          <li>Exportar a PDF / PPT</li>
+          <li>Fuentes y colores corporativos</li>
+          <li>Analytics de presentaciones</li>
+          <li>Dominios personalizados</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="best-for-label">Mejor para Viasa</div>
+      <div class="tag-row">
+        <span class="dept-badge b-eng">Propuestas técnicas</span>
+        <span class="dept-badge b-ops">Licitaciones Pemex</span>
+        <span class="dept-badge b-hse">Presentaciones HSE</span>
+      </div>
+      <div class="verdict">La forma más rápida de convertir bullet points en propuestas y presentaciones ejecutivas para licitaciones, entregas a Pemex y reportes de avance de obra.</div>
+    </div>
+  </div>
+
+  <!-- ── NOTION AI ── -->
+  <div class="card" data-tags="eng ops hse comp">
+    <div class="card-header">
+      <div class="tool-icon" style="background:linear-gradient(135deg,#2b2b2b,#555);">📝</div>
+      <div>
+        <div class="tool-name">Notion AI</div>
+        <div class="tool-maker">Notion Labs (EE.UU.)</div>
+      </div>
+      <span class="risk-pill risk-low">✓ Bajo riesgo</span>
+    </div>
+    <div class="tiers">
+      <div class="tier">
+        <div class="tier-label free-label">Free</div>
+        <div class="price">$0 <span>/mes</span></div>
+        <ul class="features">
+          <li>20 respuestas AI (prueba)</li>
+          <li>Asistencia AI en páginas</li>
+          <li>Resumir y traducir</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <div class="tier-label paid-label">AI Add-on</div>
+        <div class="price">$8 <span>/miembro/mes</span></div>
+        <ul class="features">
+          <li>AI ilimitada en todo el workspace</li>
+          <li>Q&A sobre toda tu base de conocimiento</li>
+          <li>Bases de datos AI (auto-fill)</li>
+          <li>Resumen de reuniones</li>
+          <li>Conectores: Slack, GDrive, GitHub</li>
+          <li>Agentes AI (beta)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="best-for-label">Mejor para Viasa</div>
+      <div class="tag-row">
+        <span class="dept-badge b-hse">SOPs de seguridad</span>
+        <span class="dept-badge b-eng">Base de conocimiento</span>
+        <span class="dept-badge b-ops">Gestión de proyectos</span>
+      </div>
+      <div class="verdict">Excelente para construir una base de conocimiento interna de Viasa: procedimientos de operación, manuales de campo, protocolos HSE y gestión de proyectos con AI integrada.</div>
+    </div>
+  </div>
+
+  <!-- ── CHATPDF / NOTEBOOKLM ── -->
+  <div class="card" data-tags="eng comp hse mine data">
+    <div class="card-header">
+      <div class="tool-icon" style="background:linear-gradient(135deg,#166534,#4ade80);">📄</div>
+      <div>
+        <div class="tool-name">NotebookLM</div>
+        <div class="tool-maker">Google (EE.UU.)</div>
+      </div>
+      <span class="risk-pill risk-low">✓ Bajo riesgo</span>
+    </div>
+    <div class="tiers">
+      <div class="tier">
+        <div class="tier-label free-label">Free</div>
+        <div class="price">$0 <span>/mes</span></div>
+        <ul class="features">
+          <li>100 notebooks</li>
+          <li>50 fuentes por notebook</li>
+          <li>Preguntas sobre documentos PDF</li>
+          <li>Audio Overview (podcast AI)</li>
+          <li>Integración Google Drive</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <div class="tier-label paid-label">Plus (Google One AI)</div>
+        <div class="price">$19.99 <span>/mes</span></div>
+        <ul class="features">
+          <li>Notebooks ilimitados</li>
+          <li>300 fuentes por notebook</li>
+          <li>Personalización de Audio Overview</li>
+          <li>Funciones avanzadas de citación</li>
+          <li>Acceso prioritario</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="best-for-label">Mejor para Viasa</div>
+      <div class="tag-row">
+        <span class="dept-badge b-eng">Planos y manuales técnicos</span>
+        <span class="dept-badge b-comp">Normas NOM / contratos</span>
+        <span class="dept-badge b-mine">Estudios geológicos</span>
+      </div>
+      <div class="verdict">El mejor AI para "chatear" con documentos técnicos grandes: carga normas NOM, contratos Pemex, estudios geológicos o manuales de equipo y hace preguntas en español.</div>
+    </div>
+  </div>
+
+  <!-- ── MIDJOURNEY ── -->
+  <div class="card" data-tags="eng ops">
+    <div class="card-header">
+      <div class="tool-icon" style="background:linear-gradient(135deg,#4a00e0,#8e2de2);">🎨</div>
+      <div>
+        <div class="tool-name">Midjourney</div>
+        <div class="tool-maker">Midjourney Inc. (EE.UU.)</div>
+      </div>
+      <span class="risk-pill risk-low">✓ Bajo riesgo</span>
+    </div>
+    <div class="tiers">
+      <div class="tier">
+        <div class="tier-label free-label">Free</div>
+        <div class="price">~25 imgs <span>new users</span></div>
+        <ul class="features">
+          <li>Sin plan gratuito activo</li>
+          <li>25 imágenes prueba (nuevos usuarios)</li>
+          <li>Requiere cuenta Discord</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <div class="tier-label paid-label">Basic / Standard</div>
+        <div class="price">$10–$30 <span>/mes</span></div>
+        <ul class="features">
+          <li>Basic $10: ~200 imgs/mes</li>
+          <li>Standard $30: ilimitado (relaxed)</li>
+          <li>Pro $60: modo stealth (privado)</li>
+          <li>MJ v6.1 — calidad best-in-class</li>
+          <li>Renders conceptuales de plantas</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="best-for-label">Mejor para Viasa</div>
+      <div class="tag-row">
+        <span class="dept-badge b-eng">Renders conceptuales</span>
+        <span class="dept-badge b-ops">Visual de instalaciones</span>
+      </div>
+      <div class="verdict">Útil para generar renders conceptuales de plantas, instalaciones o propuestas visuales para licitaciones. No apto para planos técnicos reales.</div>
+    </div>
+  </div>
+
+  <!-- ── QWEN ── DANGER CARD -->
+  <div class="card danger-card" data-tags="eng ops data mine comp hse">
+    <div class="card-header">
+      <div class="tool-icon" style="background:linear-gradient(135deg,#7f1d1d,#dc2626);">🇨🇳</div>
+      <div>
+        <div class="tool-name">Qwen (通义千问)</div>
+        <div class="tool-maker">Alibaba Cloud (China)</div>
+      </div>
+      <span class="risk-pill risk-high">⚠ Alto riesgo</span>
+    </div>
+    <div class="tiers">
+      <div class="tier">
+        <div class="tier-label free-label">Free (Qwen Chat)</div>
+        <div class="price">$0 <span>/mes</span></div>
+        <ul class="features">
+          <li>Qwen 2.5-Max sin costo</li>
+          <li>Chat, búsqueda web, imágenes</li>
+          <li>Análisis de documentos</li>
+          <li>Video, audio, código</li>
+          <li>App web, iOS, Android, Mac, Windows</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <div class="tier-label paid-label">API / Developer</div>
+        <div class="price">Token-based <span>/uso</span></div>
+        <ul class="features">
+          <li>Qwen-Max API via Alibaba Cloud</li>
+          <li>~$0.41 USD / 1M tokens (flagship)</li>
+          <li>Modelos open-source gratis (self-host)</li>
+          <li>50% descuento batch tasks</li>
+          <li>Limitado a región Singapore (internacional)</li>
+          <li>Enterprise: contrato con DPA requerido</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- RISK BLOCK -->
+    <div class="qwen-risk-block">
+      <div class="risk-title">🚨 Análisis de riesgo crítico para Viasa</div>
+      <div class="risk-items">
+        <div class="risk-item">
+          <span class="risk-icon">🏛️</span>
+          <span><strong style="color:#fca5a5">Jurisdicción China:</strong> Alibaba está sujeta a la Ley de Inteligencia Nacional de China, que obliga a "cooperar con investigaciones de seguridad del Estado". Toda información ingresada puede ser accesible por autoridades chinas.</span>
+        </div>
+        <div class="risk-item">
+          <span class="risk-icon">⛽</span>
+          <span><strong style="color:#fca5a5">Riesgo Pemex crítico:</strong> Ingresar especificaciones de proyectos, contratos o datos operativos de Pemex (empresa estatal) a servidores chinos representa una exposición de información gubernamental confidencial con implicaciones legales y contractuales graves.</span>
+        </div>
+        <div class="risk-item">
+          <span class="risk-icon">⛏️</span>
+          <span><strong style="color:#fca5a5">Datos de minería y carbón:</strong> Estudios geológicos, concesiones, datos de yacimientos y planes de extracción son altamente sensibles. Su exposición a jurisdicciones extranjeras puede violar las condiciones de las concesiones mineras mexicanas.</span>
+        </div>
+        <div class="risk-item">
+          <span class="risk-icon">📝</span>
+          <span><strong style="color:#fca5a5">ToS de entrenamiento:</strong> Los Términos de Servicio de Qwen Chat autorizan a Alibaba a usar los prompts para entrenar modelos futuros. Información técnica o de ingeniería podría integrarse al modelo.</span>
+        </div>
+        <div class="risk-item">
+          <span class="risk-icon">🔓</span>
+          <span><strong style="color:#fca5a5">Vulnerabilidades de seguridad:</strong> Pruebas de PointGuard Labs reportaron 82% de tasa de jailbreak y 75% de fallo en bloqueo de malware en Qwen 2.5 — lo que implica que el modelo puede ser manipulado para generar contenido dañino.</span>
+        </div>
+        <div class="risk-item">
+          <span class="risk-icon">✅</span>
+          <span><strong style="color:#86efac">Excepción — Self-hosting:</strong> Los modelos Qwen son open-source (Apache 2.0). Si Viasa tiene infraestructura propia para hospedarlos localmente, los riesgos de jurisdicción desaparecen. Esto requiere un proyecto de IT dedicado.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-footer">
+      <div class="best-for-label">Capacidades técnicas (si se usa)</div>
+      <div class="tag-row">
+        <span class="dept-badge b-eng">Código y cálculo (matemáticas)</span>
+        <span class="dept-badge b-data">Multilingüe (100+ idiomas)</span>
+        <span class="dept-badge b-mine">Análisis de docs técnicos</span>
+      </div>
+      <div class="verdict">Técnicamente capaz y gratuito. Pero para una empresa con contratos Pemex, concesiones mineras y operaciones de carbón, el uso del chat hospedado en China es un riesgo inaceptable. Solo considerar en modalidad self-hosted con datos no sensibles.</div>
+    </div>
+  </div>
+
+</div><!-- /grid -->
+
+<!-- Veredicto final Viasa -->
+<div style="margin-top:36px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px 26px;">
+  <div style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;color:#fff;margin-bottom:16px;">
+    🏆 Stack recomendado para Viasa
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;">
+
+    <div style="background:var(--surface2);border-radius:8px;padding:14px 16px;border:1px solid var(--border);">
+      <div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent);margin-bottom:8px;">⚙️ Ingeniería & Proyectos</div>
+      <div style="font-size:13px;color:var(--text);line-height:1.6;">
+        <strong>Claude Pro</strong> para especificaciones, memorias técnicas y análisis de contratos.<br>
+        <strong>Copilot M365</strong> si ya tienen Office — vive dentro de Word/Excel.
+      </div>
+    </div>
+
+    <div style="background:var(--surface2);border-radius:8px;padding:14px 16px;border:1px solid var(--border);">
+      <div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#60a5fa;margin-bottom:8px;">⛽ Operaciones Pemex & Gas</div>
+      <div style="font-size:13px;color:var(--text);line-height:1.6;">
+        <strong>NotebookLM (free)</strong> para cargar y consultar contratos Pemex, normas y especificaciones técnicas en lenguaje natural.
+      </div>
+    </div>
+
+    <div style="background:var(--surface2);border-radius:8px;padding:14px 16px;border:1px solid var(--border);">
+      <div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#4ade80;margin-bottom:8px;">🛡️ HSE & Cumplimiento</div>
+      <div style="font-size:13px;color:var(--text);line-height:1.6;">
+        <strong>Perplexity Pro</strong> para consultar normas NOM, STPS, ASEA y regulaciones mineras con fuentes citadas y verificables.
+      </div>
+    </div>
+
+    <div style="background:var(--surface2);border-radius:8px;padding:14px 16px;border:1px solid var(--border);">
+      <div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#c084fc;margin-bottom:8px;">📊 Datos & Análisis</div>
+      <div style="font-size:13px;color:var(--text);line-height:1.6;">
+        <strong>ChatGPT Plus</strong> o <strong>Gemini Advanced</strong> para análisis de datos de producción, reportes de campo y dashboards en Sheets/Excel.
+      </div>
+    </div>
+
+    <div style="background:var(--surface2);border-radius:8px;padding:14px 16px;border:1px solid var(--border);">
+      <div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#fb923c;margin-bottom:8px;">📋 Propuestas & Licitaciones</div>
+      <div style="font-size:13px;color:var(--text);line-height:1.6;">
+        <strong>Gamma ($10/mes)</strong> para generar propuestas técnicas y presentaciones ejecutivas para licitaciones Pemex en minutos.
+      </div>
+    </div>
+
+    <div style="background:rgba(239,68,68,0.06);border-radius:8px;padding:14px 16px;border:1px solid rgba(239,68,68,0.2);">
+      <div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#f87171;margin-bottom:8px;">🚫 No Recomendado</div>
+      <div style="font-size:13px;color:var(--text);line-height:1.6;">
+        <strong>Qwen Chat (hospedado)</strong> — No usar con información de Pemex, datos de proyectos, concesiones mineras o cualquier dato sensible de Viasa.
+      </div>
+    </div>
+
+  </div>
+
+  <div style="margin-top:16px;padding:12px 14px;background:rgba(232,134,26,0.06);border-radius:8px;border:1px solid rgba(232,134,26,0.2);font-size:12px;color:var(--muted);line-height:1.6;">
+    💡 <strong style="color:var(--accent)">Costo estimado del stack completo:</strong> Claude Pro + Perplexity Pro + Gamma Plus = ~<strong style="color:#fff">$50 USD/mes</strong> por usuario clave. NotebookLM y Copilot Free cubren el resto sin costo adicional. Retorno inmediato en reducción de tiempo en propuestas técnicas, búsqueda normativa y generación de reportes.
+  </div>
+</div>
+
+<footer>
+  <div class="legend">
+    <div class="legend-item"><span class="dept-badge b-eng">Ingeniería</span> Proyectos técnicos</div>
+    <div class="legend-item"><span class="dept-badge b-ops">Operaciones</span> Pemex · Gasolineras · Campo</div>
+    <div class="legend-item"><span class="dept-badge b-hse">HSE</span> Seguridad y Medio Ambiente</div>
+    <div class="legend-item"><span class="dept-badge b-comp">Cumplimiento</span> Normativa · Contratos</div>
+    <div class="legend-item"><span class="dept-badge b-data">Datos</span> Análisis · BI</div>
+    <div class="legend-item"><span class="dept-badge b-mine">Minería/Carbón</span> Concesiones · Extracción</div>
+  </div>
+  <p>Precios en USD · Mayo 2026 · Por usuario/mes salvo indicación · Preparado para Viasa, Monterrey, México</p>
+</footer>
+
+<script>
+function filterCards(tag, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.card').forEach(card => {
+    if (tag === 'all') {
+      card.classList.remove('hidden');
+    } else {
+      const tags = card.dataset.tags.split(' ');
+      card.classList.toggle('hidden', !tags.includes(tag));
+    }
+  });
+}
+</script>
+</body>
+</html>
